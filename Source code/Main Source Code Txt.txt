@@ -1,0 +1,454 @@
+
+
+
+;=========================================ADD MENU SOURC CODE ============================================================
+
+
+[#Menu: Gateway of Tally]
+		
+Add	: Key Item	: After	:@@locIndentUtilities	: @@Hema		: I : Menu	: Hema
+
+Indent	: @@Master1
+	
+[System: Formula]
+	
+	Hema	: "Hema"
+	
+	Master1	: @@Master1
+	
+	
+	
+
+;==========================================MANU NAME INTO  BUTTON ,TITLE SET SOURCE CODE===========================================
+
+[Menu:  Hema]
+	
+	Title	: $$LocaleString:"Downlode Json"
+	
+	Indent	: @@Master
+	
+	Key Item: "Downlode Json"  : M : Call		: Hema18
+;=================================================== ADD BUTTON==========================================================
+
+/*[Report: HTTP Post_Fo]
+
+	Form 	:  HTTP Post_Fo
+	Title 	: "Action HTTP POST"
+
+[Form: HTTP Post_Fo]
+
+	Parts	: HTTP Post
+	Button	: PostButton
+[Button:] 	
+	
+	Action 	: HTTP Post : @@MyURL	: ASCII: HTTP Post ReqRep : HTTP Post Failure Report  : HTTP Post Success Report*/
+
+	
+;===========================================BOB OF MSG SOURCE CODE=========================================================== 
+	
+[Function:  Hema18]
+
+
+
+Variable	: Var_webbrowserurl : String
+
+ 2: Set	: Var_webbrowserurl	: 	$$LocaleString:" "+$$LocaleString:$webbrowserurl:Company:##SVCurrentCompany
+
+4: Msg Box:"FOCAUS"		: ##Var_webbrowserurl
+
+
+
+;==================================================================================================================
+
+
+Variable	: Var_JurlS2	: String
+
+3: Set	: Var_JurlS2	: $$LocaleString:""+$$LocaleString:$JurlS2:Company:##SVCurrentCompany
+
+6: Msg Box:"FOCAUS"		:##Var_JurlS2
+
+
+
+;=====================================================================================================================
+
+
+
+Variable	: Var_tally3	: String
+
+5: set :	Var_tally3	: $$LocaleString:""+$$LocaleString:$tally3:Company:##SVCurrentCompany
+
+7: Msg Box:"FOCAUS"		: ##Var_tally3
+
+
+
+;===================================================================================================================
+
+
+
+Variable	: 	Var_Json4	: String
+
+8: Set	:   	Var_Json4	: $$LocaleString:""+$$LocaleString:$Json4:Company:##SVCurrentCompany
+
+10: Msg Box:"FOCAUS"	: ##Var_Json4
+
+
+
+
+;==================================================================================================================
+
+
+
+
+Variable	: Var_gcr5	: String
+
+9: Set	:  var_gcr5		: $$LocaleString:""+$$LocaleString:$gcr5:Company:##SVCurrentCompany
+
+11: Msg Box:"FOCAUS"	: ##var_gcr5	
+
+
+
+;======================================================================================================================
+
+
+Variable	: Var_New6	: String
+
+13: Set	: Var_New6		: $$LocaleString:""+$$LocaleString:$New6:Company:##SVCurrentCompany
+
+15: Msg Box	: "FOCAUS"	: ##Var_New6
+
+
+;=========================================================================================================================
+
+Variable	: Var_Drive7 : String
+
+17: Set: Var_Drive7		: $$LocaleString:""+$$LocaleString:$Drive7:Company:##SVCurrentCompany
+
+19: Msg Box	: "FOCAUS"	: ##Var_Drive7	
+
+
+;==========================================================================================================================
+
+Variable	: Var_Demo8	: String
+
+14: Set	: Var_Demo8		: $$LocaleString:""+$$LocaleString:$Demo8:Company:##SVCurrentCompany
+
+16: Msg Box	: "FOCAUS"	: ##Var_Demo8	
+
+
+;==========================================================================================================================
+
+
+Variable	: Var_Thin9	: String
+
+18: Set: Var_Thin9		: $$LocaleString:""+$$LocaleString:$Thin9:Company:##SVCurrentCompany
+
+20: Msg Box	: "FOCAUS"	: ##Var_Thin9
+
+
+;============================================================================================================================
+
+Variable	: Var_Action10	: String
+
+23: Set: Var_Action10		: $$LocaleString:""+$$LocaleString:$Action10:Company:##SVCurrentCompany
+
+25: Msg Box	: "FOCAUS"		: ##Var_Action10
+
+;============================================================================================================================
+
+Variable	: Var_Build11	: String
+
+21: Set	: Var_Build11		: $$LocaleString:""+$$LocaleString:$Build11:Company:##SVCurrentCompany
+
+24: Msg Box	: "FOCAUS"		: ##Var_Build11	
+
+
+
+
+
+
+
+
+;========================================URL YES OR NO OPTION SET SOURC CODE========================================
+
+
+[#Part: CMP TallyShopFeaturesTitle]
+	
+Add: Line:After:CMP TallyShopFeaturesTitle:Hema_L1
+
+[System:UDF]
+	
+	Logical:logical:3000
+	
+[Line		: Hema_L1]
+
+Field		: MediumPrompt,Hema_Fi1
+
+Local		: Field		: MediumPrompt	: Info	: "URL "
+
+[Field: Hema_Fi1]
+	
+Use			: Logical Field
+
+Set as		: $Logical
+
+Storage		: Logical
+
+Sub Form	: Form_Fo1_:$$Value
+
+[Report	: Form_Fo1_]
+	
+Form		: Form_Fo1
+
+[Form:Form_Fo1]
+	
+Height		: 85 % Page
+
+Width		: 70 % Page
+
+Part		: Form_P1
+
+[Part: Form_P1]
+	
+Line	:From_P1_L13,Form_P1_L1,Form_P1_L2,Form_P1_L3,Form_P1_L4,Form_P1_L5,Form_P1_L6,Form_P1_L7,Form_P1_L8,Form_P1_L9,Form_P1_L10,Form_P1_L11
+
+
+[Line: From_P1_L13]
+	
+Field	: DCM API Configuration_Fi1
+
+Space Top	: 1.20
+
+Space Bottom	: 2.50
+
+[Field: DCM API Configuration_Fi1]
+	
+ Info	: DCM API Configuration
+ 
+ Align	: Center
+ 
+Full Width	: Yes
+
+Style	: Normal Bold
+ 
+
+[Line: Form_P1_L1]
+		
+Field	: MediumPrompt,Json_Fi01
+
+Local	: Field	:MediumPrompt  : Set as	: "DCM Host URL"
+
+Space Bottom	: 1
+
+
+
+[System:UDF]
+	
+	webbrowserurl	: String	: 2001
+	JurlS2			: String	: 2002
+	tally3			: String	: 2003
+	Json4			: String	: 2004
+	gcr5			: String	: 2005
+	New6			: String	: 2006
+	Drive7			: String	: 2007
+	Demo8			: String	: 2008
+	Thin9			: String	: 2009
+	Action10		: String	: 2010
+	Build11			: String	: 2011
+	
+[Field	: Json_Fi01]
+	
+Use		: Name Field
+
+Storage	: webbrowserurl
+
+Width	: 20 % Page
+
+[Line	: Form_P1_L2]
+	
+Field	: MediumPrompt,Json_Fi2
+
+Local	: Field	: MediumPrompt	: Set as : "DCM API Key"
+
+Space Bottom	: 1
+
+[Field	: Json_Fi2]
+	
+Use		: Name Field
+
+Storage	: JurlS2
+
+Width	: 20 % Page
+
+
+[Line	: Form_P1_L3]
+	
+Field	: MediumPrompt,Json_Fi3			
+
+Local	: Field	: MediumPrompt 	: Set as : "DCM API Secret"
+
+Space Bottom	: 1
+
+[Field	: Json_Fi3]
+	
+Use		: Name Field
+
+Storage	: tally3
+
+Width	: 20 % Page
+
+
+[Line: Form_P1_L4]
+	
+Field	: MediumPrompt,Json_Fi4
+
+Local	: Field	: MediumPrompt	: Set as : "Records Per Request"
+
+Space Bottom	: 1
+
+[Field	: Json_Fi4]
+	
+Use		: Name Field 
+
+Storage	: 	Json4
+
+Width	: 20 % Page
+
+[Line: Form_P1_L5]
+	
+Field	: MediumPrompt,Json_Fi5
+
+Local	: Field	: MediumPrompt	: Set as : "DCM Company Name"
+
+Space Bottom	: 1
+
+[Field	: Json_Fi5]
+	
+Use		: Name Field
+
+Storage	: gcr5	
+
+Width	: 20 % Page
+
+[Line: Form_P1_L6]
+	
+Field	: MediumPrompt,Json_Fi6
+
+Local	: Field	: MediumPrompt	: Set as	: "DCM Company Abbr"
+
+Space Bottom	: 1
+
+[Field: Json_Fi6]
+	
+Use		: Name Field
+
+Storage	: New6
+
+Width	: 20 % Page
+
+[Line: Form_P1_L7]
+	
+Field	: MediumPrompt,Json_Fi7
+
+Local	: Field	: MediumPrompt	: Set as	: "city"
+
+Space Bottom	: 1
+
+[Field: Json_Fi7]
+	
+Use		: Name Field
+
+Storage	: Drive7
+
+Width	: 20 % Page
+
+[Line: Form_P1_L8]
+	
+Field	: MediumPrompt,Json8
+
+Local	: Field	: MediumPrompt	: Set as	: "Dealer Code"
+
+Space Bottom	: 1
+
+[Field: Json8]
+	
+Use		: Name Field
+
+Storage	: Demo8
+
+Width	: 20 % Page
+
+[Line: Form_P1_L9]
+
+Field	: MediumPrompt,Json_9
+
+Local	: Field	: MediumPrompt	: Set as	: "Upload Date Effect From "
+
+Space Bottom	: 1
+
+[Field: Json_9]
+	
+Use		: Name Field
+
+Storage	: Thin9
+
+Width	: 20 % Page
+
+[Line: Form_P1_L10]
+	
+Field	: MediumPrompt,Json_10
+	
+Local	: Field	: MediumPrompt	: Set as	: "Upload Date Effect To"
+
+Space Bottom	: 1
+
+[Field: Json_10]
+	
+Use		: Name Field
+
+Storage	: Action10
+
+Width	: 20 % Page
+
+[Line: Form_P1_L11]
+	
+Field	: MediumPrompt,Json11
+	
+Local	: Field	: MediumPrompt	: Set as	: "Reset Flag"
+
+Space Bottom	: 1
+
+[Field: Json11]
+	
+Use		: Name Field
+
+Storage	: Build11
+
+Width	: 20 % Page
+
+
+
+
+
+
+
+
+	
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+	
+	
